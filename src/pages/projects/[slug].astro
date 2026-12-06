@@ -1,0 +1,54 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { url } from '../../lib/url';
+
+export async function getStaticPaths() {
+  const projects = await getCollection('projects');
+  return projects.map((project) => ({ params: { slug: project.id }, props: { project } }));
+}
+
+const { project } = Astro.props;
+const d = project.data;
+const { Content } = await render(project);
+---
+<Base title={d.title} description={`${d.question} ${d.summary}`}>
+  <article>
+    <header class="case-head measure">
+      <a class="crumb" href={url('projects')}>Back to all projects</a>
+      <h1>{d.title}</h1>
+      <p class="lede">{d.summary}</p>
+    </header>
+
+    <dl class="case-file">
+      <div class="wide">
+        <dt>Business question</dt>
+        <dd>{d.question}</dd>
+      </div>
+      <div class="wide">
+        <dt>About the data</dt>
+        <dd>{d.dataNote}</dd>
+      </div>
+      <div>
+        <dt>Tools</dt>
+        <dd><ul class="tags">{d.stack.map((s) => <li>{s}</li>)}</ul></dd>
+      </div>
+      <div>
+        <dt>Status</dt>
+        <dd><span class:list={['status', { live: d.status === 'live' }]}>{d.status === 'live' ? 'Live' : 'In progress'}</span></dd>
+      </div>
+    </dl>
+
+    <div class="actions" style="margin: 0 0 1rem;">
+      {d.repo
+        ? <a class="btn btn-primary" href={d.repo}>View the code</a>
+        : <span class="btn btn-primary" aria-disabled="true">Code coming soon</span>}
+      {d.docs && <a class="btn" href={d.docs}>Read the docs</a>}
+      {d.demo && <a class="btn" href={d.demo}>Watch the demo</a>}
+    </div>
+
+    <div class="prose">
+      <Content />
+    </div>
+  </article>
+</Base>

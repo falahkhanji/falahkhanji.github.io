@@ -1,0 +1,31 @@
+---
+import Base from '../layouts/Base.astro';
+import { site, experience } from '../data/site';
+import { url } from '../lib/url';
+---
+<Base title="Experience" description="Falah Khanji's analytics roles across fintech, telecom, e-commerce, banking and consulting.">
+  <div class="section-head">
+    <h1>Experience</h1>
+    <p class="lede">One result per role. The full detail is in the <a href={url(site.cvPath)} download>CV</a>.</p>
+  </div>
+
+  <ol class="timeline">
+    {experience.map((e) => (
+      <li>
+        <span class="when">{e.dates}<br />{e.place}</span>
+        <div>
+          <h3>{e.role}</h3>
+          <p class="org">{e.org}</p>
+          <p>{e.outcome}</p>
+        </div>
+      </li>
+    ))}
+  </ol>
+
+  <section class="measure" style="margin-top: 4rem;">
+    <h2 style="margin-bottom: 1rem;">Education and certifications</h2>
+    <p>BA (Hons) Accounting and Finance, Bournemouth University. Diploma in International Finance, Universidad Autónoma de Madrid.</p>
+    <p>dbt Fundamentals (dbt Labs), Statistics for Data Science with Python (IBM), Databases and SQL for Data Science (IBM), AI Applications in Marketing and Finance (Wharton).</p>
+    <p class="muted">Languages: English (native), Spanish (fluent), French (business).</p>
+  </section>
+</Base>

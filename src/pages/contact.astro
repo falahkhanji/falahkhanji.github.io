@@ -1,0 +1,20 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+import { url } from '../lib/url';
+---
+<Base title="Contact" description="Get in touch with Falah Khanji about analytics lead roles.">
+  <section class="measure">
+    <h1>Let's talk about your measurement problem</h1>
+    <p class="lede" style="margin-top: 1.25rem;">I'm looking for marketing analytics, measurement, growth analytics or analytics engineering lead roles.</p>
+    <p>Based in {site.location}. <span class:list={{ ph: site.relocation.startsWith('[') }}>{site.relocation}</span></p>
+    <div class="actions">
+      <a class="btn btn-primary" href={`mailto:${site.email}`}>Email {site.email}</a>
+      <a class="btn" href={site.linkedin}>LinkedIn</a>
+      {site.github
+        ? <a class="btn" href={site.github}>GitHub</a>
+        : <span class="btn" aria-disabled="true">GitHub coming soon</span>}
+      <a class="btn" href={url(site.cvPath)} download>Download CV</a>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,23 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { url } from '../lib/url';
+
+interface Props { project: CollectionEntry<'projects'> }
+const { project } = Astro.props;
+const d = project.data;
+---
+<li class="row" data-tools={d.stack.join('|')}>
+  <span class="n" aria-hidden="true">{d.supporting ? '' : d.order}</span>
+  <div>
+    <h3><a href={url(`projects/${project.id}`)}>{d.title}</a></h3>
+    <p class="q">{d.question}</p>
+    <ul class="tags" aria-label="Tools">
+      {d.stack.map((s) => <li>{s}</li>)}
+    </ul>
+  </div>
+  <div class="side">
+    <span class:list={['status', { live: d.status === 'live' }]}>{d.status === 'live' ? 'Live' : 'In progress'}</span>
+    <a href={url(`projects/${project.id}`)}>Read the case study</a>
+    {d.repo ? <a href={d.repo}>View the code</a> : <span class="soon">Code coming soon</span>}
+  </div>
+</li>

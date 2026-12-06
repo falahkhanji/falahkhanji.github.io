@@ -1,0 +1,55 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import ResponseCurve from '../components/ResponseCurve.astro';
+import StackDiagram from '../components/StackDiagram.astro';
+import ProjectRow from '../components/ProjectRow.astro';
+import { site, proofPoints } from '../data/site';
+import { url } from '../lib/url';
+
+const projects = (await getCollection('projects'))
+  .filter((p) => !p.data.supporting)
+  .sort((a, b) => a.data.order - b.data.order);
+---
+<Base>
+  <section class="hero">
+    <div>
+      <p class="role">{site.role}, based in {site.location}</p>
+      <h1>{site.positioning}</h1>
+      <p class="lede">{site.intro}</p>
+      <div class="actions">
+        <a class="btn btn-primary" href={url(site.cvPath)} download>Download CV</a>
+        <a class="btn" href={url('projects')}>See the projects</a>
+        <a class="btn" href={site.linkedin}>LinkedIn</a>
+      </div>
+    </div>
+    <ResponseCurve />
+  </section>
+
+  <section aria-labelledby="results-heading">
+    <div class="section-head">
+      <h2 id="results-heading">Results from recent roles</h2>
+      <p class="muted">Measured at work, on real budgets. The projects below rebuild the methods on public data.</p>
+    </div>
+    <ul class="ledger">
+      {proofPoints.map((p) => (
+        <li>
+          <span class="figure">{p.figure}</span>
+          <span class="text">{p.text}</span>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section aria-labelledby="stack-heading">
+    <div class="section-head">
+      <h2 id="stack-heading">One measurement stack, five projects</h2>
+      <p class="muted">A tested warehouse feeds two ways of valuing a channel. A dashboard brings both together, and an AI agent on top lets anyone ask it questions in plain English. Select a box to open that project.</p>
+    </div>
+    <StackDiagram />
+    <ul class="rows" style="margin-top: 2rem;">
+      {projects.map((project) => <ProjectRow project={project} />)}
+    </ul>
+    <p style="margin-top: 1.5rem;"><a href={url('projects')}>See all projects, including supporting work</a></p>
+  </section>
+</Base>

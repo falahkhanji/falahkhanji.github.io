@@ -1,0 +1,84 @@
+---
+// Illustrative diminishing-returns curve: return = 1 - e^(-k * spend).
+// No real data. It shows the idea behind every budget decision on this site.
+const W = 520, H = 330;
+const x0 = 46, x1 = 500, yBase = 286, yTop = 26;
+const k = 3.2;
+const steps = 80;
+const pts: string[] = [];
+for (let i = 0; i <= steps; i++) {
+  const s = i / steps;
+  const r = 1 - Math.exp(-k * s);
+  const x = x0 + s * (x1 - x0);
+  const y = yBase - r * (yBase - yTop) / (1 - Math.exp(-k));
+  pts.push(`${x.toFixed(1)},${y.toFixed(1)}`);
+}
+const line = `M ${pts.join(' L ')}`;
+const fill = `${line} L ${x1},${yBase} L ${x0},${yBase} Z`;
+---
+<figure class="curve-panel" data-curve data-k={k} data-x0={x0} data-x1={x1} data-ybase={yBase} data-ytop={yTop}>
+  <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-labelledby="curve-title curve-desc">
+    <title id="curve-title">How returns flatten as spend grows</title>
+    <desc id="curve-desc">A curve that rises steeply at low spend and flattens at high spend. A marker shows the return on the next unit of spend at the chosen budget level.</desc>
+    <line class="axis" x1={x0} y1={yBase} x2={x1 + 6} y2={yBase} />
+    <line class="axis" x1={x0} y1={yBase} x2={x0} y2={yTop - 8} />
+    <text class="axis-label" x={x1} y={yBase + 26} text-anchor="end">Spend</text>
+    <text class="axis-label" x={x0 - 12} y={yTop} text-anchor="end" transform={`rotate(-90 ${x0 - 12} ${yTop})`}>Return</text>
+    <path class="curve-fill" d={fill} />
+    <path class="curve-line" d={line} />
+    <g class="marker-group">
+      <line class="guide" data-guide x1="0" y1="0" x2="0" y2={yBase} />
+      <line class="tangent" data-tangent x1="0" y1="0" x2="0" y2="0" />
+      <circle class="dot" data-dot r="8" cx="0" cy="0" />
+    </g>
+  </svg>
+  <div class="spend-control">
+    <label for="spend">Move the budget along the curve</label>
+    <input id="spend" type="range" min="2" max="98" value="30" aria-describedby="curve-readout" />
+    <div class="readout" aria-live="polite">
+      <span class="meter" aria-hidden="true"><span data-meter></span></span>
+      <p id="curve-readout" data-readout>Each extra dollar still buys a lot here.</p>
+    </div>
+  </div>
+  <figcaption class="curve-caption">An illustration, not real data. Every channel has a curve like this, and the job is finding where the next dollar does the most good.</figcaption>
+</figure>
+
+<script is:inline>
+  (function () {
+    const fig = document.querySelector('[data-curve]');
+    if (!fig) return;
+    const k = +fig.dataset.k, x0 = +fig.dataset.x0, x1 = +fig.dataset.x1, yBase = +fig.dataset.ybase, yTop = +fig.dataset.ytop;
+    const norm = (yBase - yTop) / (1 - Math.exp(-k));
+    const input = fig.querySelector('#spend');
+    const dot = fig.querySelector('[data-dot]');
+    const tan = fig.querySelector('[data-tangent]');
+    const guide = fig.querySelector('[data-guide]');
+    const meter = fig.querySelector('[data-meter]');
+    const readout = fig.querySelector('[data-readout]');
+    let last = '';
+
+    function update() {
+      const s = input.value / 100;
+      const x = x0 + s * (x1 - x0);
+      const y = yBase - (1 - Math.exp(-k * s)) * norm;
+      // slope of the curve in screen units (dy/dx), negative because y grows downward
+      const slope = -(k * Math.exp(-k * s) * norm) / (x1 - x0);
+      const half = 62;
+      const dx = half / Math.sqrt(1 + slope * slope);
+      dot.setAttribute('cx', x); dot.setAttribute('cy', y);
+      tan.setAttribute('x1', x - dx); tan.setAttribute('y1', y - slope * dx);
+      tan.setAttribute('x2', x + dx); tan.setAttribute('y2', y + slope * dx);
+      guide.setAttribute('x1', x); guide.setAttribute('x2', x); guide.setAttribute('y1', y);
+      const marginal = Math.exp(-k * s); // 1 at zero spend, near 0 at saturation
+      meter.style.width = Math.max(4, marginal * 100) + '%';
+      const text = marginal > 0.5
+        ? 'Each extra dollar still buys a lot here.'
+        : marginal > 0.15
+          ? 'Returns are flattening. Worth checking other channels.'
+          : 'Saturated. The next dollar would do more somewhere else.';
+      if (text !== last) { readout.textContent = text; last = text; }
+    }
+    input.addEventListener('input', update);
+    update();
+  })();
+</script>

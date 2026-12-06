@@ -1,0 +1,60 @@
+---
+import { url } from '../lib/url';
+// Each box links to its project page. Slugs must match file names in src/content/projects/.
+---
+<figure class="diagram">
+  <svg viewBox="0 0 760 300" role="img" aria-labelledby="stack-title stack-desc">
+    <title id="stack-title">How the five projects connect</title>
+    <desc id="stack-desc">
+      A dbt and Snowflake warehouse feeds two projects, attribution comparison and a calibrated marketing mix model. Both feed a measurement dashboard built in Streamlit, Power BI and Tableau on Snowflake. An AI agent served over MCP sits on top of the dashboard, so users can ask it questions in plain English.
+    </desc>
+    <defs>
+      <marker id="arrowhead" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path class="head" d="M 0 0 L 10 5 L 0 10 z" />
+      </marker>
+    </defs>
+
+    <a href={url('projects/measurement-warehouse')} class="box">
+      <rect x="10" y="133" width="200" height="76" rx="12" />
+      <text x="28" y="159" class="num">1</text>
+      <text x="28" y="181">Warehouse</text>
+      <text x="28" y="199" class="sub">dbt and Snowflake</text>
+    </a>
+    <a href={url('projects/attribution-comparison')} class="box">
+      <rect x="280" y="74" width="200" height="76" rx="12" />
+      <text x="298" y="100" class="num">2</text>
+      <text x="298" y="122">Attribution</text>
+      <text x="298" y="140" class="sub">Rules, Markov, Shapley</text>
+    </a>
+    <a href={url('projects/calibrated-mmm')} class="box">
+      <rect x="280" y="194" width="200" height="76" rx="12" />
+      <text x="298" y="220" class="num">3</text>
+      <text x="298" y="242">Calibrated MMM</text>
+      <text x="298" y="260" class="sub">Robyn, Meridian, geo-lift</text>
+    </a>
+    <a href={url('projects/measurement-dashboard')} class="box">
+      <rect x="550" y="126" width="200" height="94" rx="12" />
+      <text x="568" y="152" class="num">4</text>
+      <text x="568" y="174">Dashboard</text>
+      <text x="568" y="192" class="sub">Streamlit, Power BI,</text>
+      <text x="568" y="208" class="sub">Tableau on Snowflake</text>
+    </a>
+    <a href={url('projects/budget-agent')} class="box">
+      <rect x="550" y="8" width="200" height="76" rx="12" />
+      <text x="568" y="34" class="num">5</text>
+      <text x="568" y="56">AI agent</text>
+      <text x="568" y="74" class="sub">Claude over MCP</text>
+    </a>
+
+    <path class="arrow" d="M210 160 C 245 160, 245 112, 278 112" marker-end="url(#arrowhead)" />
+    <path class="arrow" d="M210 182 C 245 182, 245 232, 278 232" marker-end="url(#arrowhead)" />
+    <path class="arrow" d="M480 112 C 515 112, 515 160, 548 160" marker-end="url(#arrowhead)" />
+    <path class="arrow" d="M480 232 C 515 232, 515 186, 548 186" marker-end="url(#arrowhead)" />
+    <path class="arrow" d="M650 124 L 650 86" marker-start="url(#arrowhead)" marker-end="url(#arrowhead)" />
+    <text x="638" y="110" text-anchor="end" class="axis-note">users ask questions</text>
+  </svg>
+</figure>
+
+<style>
+  .axis-note { fill: var(--muted); font: italic 400 12px var(--font-body); }
+</style>

@@ -1,0 +1,64 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import ProjectRow from '../../components/ProjectRow.astro';
+
+const all = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+const main = all.filter((p) => !p.data.supporting);
+const supporting = all.filter((p) => p.data.supporting);
+
+// Tools used by more than one project make useful filters; one-offs add noise
+const counts = new Map<string, number>();
+all.forEach((p) => p.data.stack.forEach((t) => counts.set(t, (counts.get(t) || 0) + 1)));
+const tools = [...counts.entries()].filter(([, n]) => n > 1).sort((a, b) => b[1] - a[1]).map(([t]) => t);
+---
+<Base title="Projects" description="Portfolio projects in marketing measurement, dbt and Snowflake data modelling, and LLM agents for analytics.">
+  <div class="section-head">
+    <h1>Projects</h1>
+    <p class="lede">Every project runs on public or simulated data and says so on its page. No employer data appears anywhere on this site.</p>
+  </div>
+
+  <div data-filter>
+    <ul class="filter" aria-label="Filter projects by tool">
+      <li><button type="button" aria-pressed="true" data-tool="">All</button></li>
+      {tools.map((t) => <li><button type="button" aria-pressed="false" data-tool={t}>{t}</button></li>)}
+    </ul>
+    <p class="filter-status" aria-live="polite" data-filter-status>Showing all {all.length} projects</p>
+
+    <h2 style="margin-bottom: 1rem;">The measurement stack</h2>
+    <ul class="rows">
+      {main.map((project) => <ProjectRow project={project} />)}
+    </ul>
+
+    {supporting.length > 0 && (
+      <>
+        <h2 style="margin: 3.5rem 0 1rem;">Supporting work</h2>
+        <ul class="rows">
+          {supporting.map((project) => <ProjectRow project={project} />)}
+        </ul>
+      </>
+    )}
+  </div>
+
+  <script is:inline>
+    (function () {
+      const scope = document.querySelector('[data-filter]');
+      const buttons = scope.querySelectorAll('[data-tool]');
+      const rows = scope.querySelectorAll('.row');
+      const status = scope.querySelector('[data-filter-status]');
+      buttons.forEach((b) => b.addEventListener('click', () => {
+        const tool = b.dataset.tool;
+        buttons.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+        let shown = 0;
+        rows.forEach((r) => {
+          const match = !tool || r.dataset.tools.split('|').includes(tool);
+          r.hidden = !match;
+          if (match) shown++;
+        });
+        status.textContent = tool
+          ? `Showing ${shown} ${shown === 1 ? 'project' : 'projects'} using ${tool}`
+          : `Showing all ${rows.length} projects`;
+      }));
+    })();
+  </script>
+</Base>
