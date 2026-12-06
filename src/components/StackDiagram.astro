@@ -1,12 +1,18 @@
 ---
 import { url } from '../lib/url';
-// Each box links to its project page. Slugs must match file names in src/content/projects/.
+// Numbered boxes are projects and link to their pages. Sources and Fivetran are the load path, not projects.
+const sources = [
+  { name: 'Google Ads', y: 26 },
+  { name: 'Meta Ads', y: 96 },
+  { name: 'AppsFlyer', y: 166 },
+  { name: 'GA4 and others', y: 236 },
+];
 ---
 <figure class="diagram">
-  <svg viewBox="0 0 760 300" role="img" aria-labelledby="stack-title stack-desc">
-    <title id="stack-title">How the five projects connect</title>
+  <svg viewBox="0 0 1100 300" role="img" aria-labelledby="stack-title stack-desc">
+    <title id="stack-title">How data flows through the five projects</title>
     <desc id="stack-desc">
-      A dbt and Snowflake warehouse feeds two projects, attribution comparison and a calibrated marketing mix model. Both feed a measurement dashboard built in Streamlit, Power BI and Tableau on Snowflake. An AI agent served over MCP sits on top of the dashboard, so users can ask it questions in plain English.
+      Google Ads, Meta Ads, AppsFlyer, GA4 and other sources are loaded by Fivetran into a dbt and Snowflake warehouse. The warehouse feeds two projects, attribution comparison and a calibrated marketing mix model. Both feed a measurement dashboard built in Streamlit, Power BI and Tableau on Snowflake. An AI agent served over MCP sits on top of the dashboard, so users can ask it questions in plain English.
     </desc>
     <defs>
       <marker id="arrowhead" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
@@ -14,47 +20,98 @@ import { url } from '../lib/url';
       </marker>
     </defs>
 
+    {sources.map((s) => (
+      <g class="source">
+        <rect x="8" y={s.y} width="142" height="44" rx="22" />
+        <text x="79" y={s.y + 27} text-anchor="middle">{s.name}</text>
+      </g>
+    ))}
+
+    <g class="source load">
+      <rect x="196" y="112" width="150" height="76" rx="12" />
+      <text x="214" y="144" class="title">Fivetran</text>
+      <text x="214" y="164" class="sub">Load (ELT)</text>
+    </g>
+
     <a href={url('projects/measurement-warehouse')} class="box">
-      <rect x="10" y="133" width="200" height="76" rx="12" />
-      <text x="28" y="159" class="num">1</text>
-      <text x="28" y="181">Warehouse</text>
-      <text x="28" y="199" class="sub">dbt and Snowflake</text>
+      <rect x="392" y="112" width="190" height="76" rx="12" />
+      <text x="410" y="138" class="num">1</text>
+      <text x="410" y="160">Warehouse</text>
+      <text x="410" y="178" class="sub">dbt and Snowflake</text>
     </a>
     <a href={url('projects/attribution-comparison')} class="box">
-      <rect x="280" y="74" width="200" height="76" rx="12" />
-      <text x="298" y="100" class="num">2</text>
-      <text x="298" y="122">Attribution</text>
-      <text x="298" y="140" class="sub">Rules, Markov, Shapley</text>
+      <rect x="630" y="44" width="200" height="76" rx="12" />
+      <text x="648" y="70" class="num">2</text>
+      <text x="648" y="92">Attribution</text>
+      <text x="648" y="110" class="sub">Rules, Markov, Shapley</text>
     </a>
     <a href={url('projects/calibrated-mmm')} class="box">
-      <rect x="280" y="194" width="200" height="76" rx="12" />
-      <text x="298" y="220" class="num">3</text>
-      <text x="298" y="242">Calibrated MMM</text>
-      <text x="298" y="260" class="sub">Robyn, Meridian, geo-lift</text>
+      <rect x="630" y="184" width="200" height="76" rx="12" />
+      <text x="648" y="210" class="num">3</text>
+      <text x="648" y="232">Calibrated MMM</text>
+      <text x="648" y="250" class="sub">Robyn, Meridian, geo-lift</text>
     </a>
     <a href={url('projects/measurement-dashboard')} class="box">
-      <rect x="550" y="126" width="200" height="94" rx="12" />
-      <text x="568" y="152" class="num">4</text>
-      <text x="568" y="174">Dashboard</text>
-      <text x="568" y="192" class="sub">Streamlit, Power BI,</text>
-      <text x="568" y="208" class="sub">Tableau on Snowflake</text>
+      <rect x="884" y="150" width="200" height="94" rx="12" />
+      <text x="902" y="176" class="num">4</text>
+      <text x="902" y="198">Dashboard</text>
+      <text x="902" y="216" class="sub">Streamlit, Power BI,</text>
+      <text x="902" y="232" class="sub">Tableau on Snowflake</text>
     </a>
     <a href={url('projects/budget-agent')} class="box">
-      <rect x="550" y="8" width="200" height="76" rx="12" />
-      <text x="568" y="34" class="num">5</text>
-      <text x="568" y="56">AI agent</text>
-      <text x="568" y="74" class="sub">Claude over MCP</text>
+      <rect x="884" y="18" width="200" height="76" rx="12" />
+      <text x="902" y="44" class="num">5</text>
+      <text x="902" y="66">AI agent</text>
+      <text x="902" y="84" class="sub">Claude over MCP</text>
     </a>
 
-    <path class="arrow" d="M210 160 C 245 160, 245 112, 278 112" marker-end="url(#arrowhead)" />
-    <path class="arrow" d="M210 182 C 245 182, 245 232, 278 232" marker-end="url(#arrowhead)" />
-    <path class="arrow" d="M480 112 C 515 112, 515 160, 548 160" marker-end="url(#arrowhead)" />
-    <path class="arrow" d="M480 232 C 515 232, 515 186, 548 186" marker-end="url(#arrowhead)" />
-    <path class="arrow" d="M650 124 L 650 86" marker-start="url(#arrowhead)" marker-end="url(#arrowhead)" />
-    <text x="638" y="110" text-anchor="end" class="axis-note">users ask questions</text>
+    <path class="arrow flow" d="M150 48 C 175 48, 172 128, 194 128" marker-end="url(#arrowhead)" />
+    <path class="arrow flow" d="M150 118 C 172 118, 172 142, 194 142" marker-end="url(#arrowhead)" />
+    <path class="arrow flow" d="M150 188 C 172 188, 172 158, 194 158" marker-end="url(#arrowhead)" />
+    <path class="arrow flow" d="M150 258 C 175 258, 172 172, 194 172" marker-end="url(#arrowhead)" />
+    <path class="arrow flow s2" d="M346 150 L 390 150" marker-end="url(#arrowhead)" />
+    <path class="arrow flow s3" d="M582 138 C 606 138, 606 82, 628 82" marker-end="url(#arrowhead)" />
+    <path class="arrow flow s3" d="M582 162 C 606 162, 606 222, 628 222" marker-end="url(#arrowhead)" />
+    <path class="arrow flow s4" d="M830 82 C 858 82, 856 180, 882 180" marker-end="url(#arrowhead)" />
+    <path class="arrow flow s4" d="M830 222 C 856 222, 856 214, 882 214" marker-end="url(#arrowhead)" />
+    <path class="arrow ask" d="M984 148 L 984 96" marker-start="url(#arrowhead)" marker-end="url(#arrowhead)" />
+    <text x="974" y="126" text-anchor="end" class="axis-note">users ask questions</text>
   </svg>
+  <figcaption>
+    In this portfolio the source data is public or simulated and loaded as files; Fivetran is shown as the production load path.
+  </figcaption>
 </figure>
 
 <style>
+  .source rect { fill: var(--surface); stroke: var(--muted); stroke-width: 1.2; stroke-dasharray: 4 4; }
+  .source text { fill: var(--ink); font: 600 14px var(--font-body); }
+  .source .title { font: 700 16px var(--font-display); }
+  .source .sub { fill: var(--muted); font: 400 12.5px var(--font-body); }
   .axis-note { fill: var(--muted); font: italic 400 12px var(--font-body); }
+
+  /* Data moving along the pipes, stage by stage */
+  .flow { stroke-dasharray: 6 7; animation: flow 1.1s linear infinite; }
+  .flow.s2 { animation-delay: -0.25s; }
+  .flow.s3 { animation-delay: -0.5s; }
+  .flow.s4 { animation-delay: -0.75s; }
+  @keyframes flow { from { stroke-dashoffset: 26; } to { stroke-dashoffset: 0; } }
+
+  /* The agent arrow pulses: it's a question, not a data load */
+  .ask { animation: ask 2.4s ease-in-out infinite; }
+  @keyframes ask { 0%, 100% { opacity: .45; } 50% { opacity: 1; } }
+
+  /* Boxes light up in pipeline order once, on load */
+  .box rect, .source rect { animation: lit .6s ease both; }
+  .source.load rect { animation-delay: .25s; }
+  .box:nth-of-type(1) rect { animation-delay: .5s; }
+  .box:nth-of-type(2) rect, .box:nth-of-type(3) rect { animation-delay: .75s; }
+  .box:nth-of-type(4) rect { animation-delay: 1s; }
+  .box:nth-of-type(5) rect { animation-delay: 1.25s; }
+  @keyframes lit { from { opacity: .2; } to { opacity: 1; } }
+
+  figcaption { font-size: .85rem; color: var(--muted); margin-top: .75rem; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .flow, .ask, .box rect, .source rect { animation: none; }
+  }
 </style>
