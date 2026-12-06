@@ -12,7 +12,7 @@ export const site = {
   intro:
     'I measure what marketing really returns, then build the data, dashboards and team to keep measuring it. 6+ years across fintech, telecom, e-commerce and banking; most recently Team Lead, Data Analytics (Growth & Marketing) at Capital.com, leading marketing analytics across 6 markets.',
   location: 'Dubai, UAE',
-  relocation: '[OPEN TO: e.g. London, Tallinn, Munich — confirm or delete]',
+  relocation: 'Open to roles in the UK, EU, Turkey, Azerbaijan and the GCC.',
   email: 'falahkhanji@gmail.com',
   linkedin: 'https://www.linkedin.com/in/falah-khanji',
   github: 'https://github.com/falahkhanji',

@@ -2,7 +2,7 @@
 title: Calibrated MMM and budget allocator
 order: 3
 question: If next quarter's budget stays the same, how should it be split across channels, and how sure can we be?
-summary: Marketing mix models in Robyn and Meridian, with Meridian calibrated by a geo experiment, ending in a budget reallocation with uncertainty ranges.
+summary: Marketing mix models in Robyn and Meridian, with Meridian calibrated by a geo experiment, ending in a budget reallocation with uncertainty ranges. Results are written back to Snowflake for the dashboard.
 stack: [R, Robyn, Python, Meridian, Bayesian MMM, Geo-lift]
 status: in-progress
 repo: ''

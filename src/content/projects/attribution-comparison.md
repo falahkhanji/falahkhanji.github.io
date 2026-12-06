@@ -13,7 +13,7 @@ dataNote: Journeys come from the Criteo Attribution Modeling for Bidding dataset
 
 ## Approach
 
-Rule-based models are written in SQL as dbt models, so their logic is visible and tested. Markov (removal effect) and Shapley (each channel's average marginal contribution across channel combinations) are computed in Python on the same journeys.
+User-level journeys come from GA4 and AppsFlyer events; Google Ads and Meta Ads supply campaign-level spend only, since ad platforms don't share user paths. Rule-based models are written in SQL as dbt models, so their logic is visible and tested. Markov (removal effect) and Shapley (each channel's average marginal contribution across channel combinations) are computed in Python on the same journeys. Results are written back to Snowflake for the dashboard and the AI agent.
 
 <mark class="ph">[DESCRIBE: journey window, how conversions without touchpoints are handled, how many journeys were used]</mark>
 

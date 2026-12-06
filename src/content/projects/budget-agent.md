@@ -1,8 +1,8 @@
 ---
-title: AI agent on the dashboard (MCP)
+title: AI agent on the marketing data (MCP)
 order: 5
 question: Can anyone on the marketing team ask the dashboard "where should next week's budget go?" in plain English and get an answer that only uses numbers the data supports?
-summary: An MCP server exposes the dashboard's Snowflake marts and MMM outputs as tools, so a Claude-based agent can answer users' questions about the dashboard, recommend budget moves, and refuse to go beyond the evidence.
+summary: An MCP server exposes the Snowflake marts and MMM outputs behind the dashboard as tools, so a Claude-based agent can answer the team's questions with the same numbers the dashboard shows, recommend budget moves, and refuse to go beyond the evidence.
 stack: [Python, Anthropic SDK, MCP, Claude, dbt semantic layer]
 status: in-progress
 repo: ''

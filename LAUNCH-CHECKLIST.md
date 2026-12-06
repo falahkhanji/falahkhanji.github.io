@@ -7,7 +7,6 @@ What I need from you before the site goes live. Items marked ⚠ are visible on 
 - [ ] Your GitHub URL → `github` in `src/data/site.ts`
 - [ ] Live address → `SITE_URL` in `.github/workflows/deploy.yml` and `astro.config.mjs`
 - [ ] CV PDF saved as `public/Falah_Khanji_CV.pdf` (the Download CV buttons point here)
-- [ ] ⚠ Relocation line → `relocation` in `src/data/site.ts` (cities you'd move to, or delete the line)
 - [ ] Confirm the three home-page proof points in `src/data/site.ts`. They are taken from your CV: 60% analysis-time cut, ~4.5x iROAS from geo-lift tests, ~$1.2M a month in estimated savings. Swap any you wouldn't want to defend in detail.
 - [ ] Repo link for project 1 (measurement warehouse) → `repo` in its Markdown file, then set `status: live`
 

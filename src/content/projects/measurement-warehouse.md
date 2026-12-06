@@ -13,7 +13,7 @@ dataNote: GA4 events come from Google's public, obfuscated Google Merchandise St
 
 ## Approach
 
-The project follows dbt Labs' three-layer structure, so a broken field has exactly one place to be fixed.
+In production, Fivetran would extract and load Google Ads, Meta Ads and AppsFlyer into Snowflake, with GA4 raw events arriving through Google's BigQuery export. dbt then does the transformation inside Snowflake, following dbt Labs' three-layer structure, so a broken field has exactly one place to be fixed.
 
 1. **Staging** cleans each source once: GA4 events flattened from nested parameters, Google and Meta spend at day × campaign grain, and orders.
 2. **Intermediate** builds sessions, an ordered list of touchpoints before each conversion, and one unioned spend table across channels.
