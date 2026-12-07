@@ -18,6 +18,8 @@ const projects = defineCollection({
     repo: z.string().default(''),
     docs: z.string().default(''),
     demo: z.string().default(''),
+    // A running app visitors can open (e.g. a hosted dashboard)
+    app: z.string().default(''),
     // Plain statement of what data is real, obfuscated or simulated
     dataNote: z.string(),
   }),

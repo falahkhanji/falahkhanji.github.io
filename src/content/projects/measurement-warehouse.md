@@ -5,9 +5,10 @@ question: How much of the revenue Google and Meta claim did Stripe actually coll
 summary: A dbt warehouse that reconciles ad-platform conversion claims against payment-verified orders, by channel, campaign and day. Built and validated on a simulated retailer with a known answer.
 stack: [dbt, Snowflake, DuckDB, SQL, Python, MetricFlow, GitHub Actions]
 status: live
-repo: ''
+repo: 'https://github.com/falahkhanji/marketing-measurement-warehouse'
 docs: ''
 demo: ''
+app: 'https://marketing-measurement-dashboard.streamlit.app/'
 dataNote: Synthetic. Wadi & Weft is a fictional Dubai retailer, and a seeded generator writes every row in the shape of real Google, Meta, Apple Search Ads, Stripe, AppsFlyer and GA4 exports. No employer data.
 ---
 
@@ -83,14 +84,14 @@ The known-answer match is partly by construction: the generator and the warehous
 
 These are properties of the simulation, not findings about a real business.
 
-The same figures are served by a Streamlit dashboard on the marts, with date and channel filters. Its tabs cover reconciliation by channel, weekly trends, campaigns and the attribution audit trail. A CI test renders the app and checks that its headline ratio equals the warehouse's.
+The same figures are served by a [Streamlit dashboard](https://marketing-measurement-dashboard.streamlit.app/) on the marts, with date and channel filters. Its tabs cover reconciliation by channel, weekly trends, campaigns and the attribution audit trail. A CI test renders the app and checks that its headline ratio equals the warehouse's.
 
 <figure class="bleed fig">
   <video class="tour" autoplay muted loop playsinline preload="metadata" poster="../../images/dashboard-tour.jpg" aria-label="Screen recording of the Streamlit dashboard moving through its Reconciliation, Trend, Campaigns and Attribution audit tabs">
     <source src="../../images/dashboard-tour.mp4" type="video/mp4" />
   </video>
   <script>if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelectorAll('video.tour').forEach(v => { v.removeAttribute('autoplay'); v.pause(); v.controls = true; });</script>
-  <figcaption><b>Figure 3.</b> The Streamlit dashboard: reconciliation, weekly trend, campaigns and attribution audit. Synthetic data.</figcaption>
+  <figcaption><b>Figure 3.</b> The Streamlit dashboard: reconciliation, weekly trend, campaigns and attribution audit. Synthetic data. <a href="https://marketing-measurement-dashboard.streamlit.app/">Open the live dashboard</a>.</figcaption>
 </figure>
 
 ## Recommendation

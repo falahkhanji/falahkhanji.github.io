@@ -40,8 +40,9 @@ const { Content } = await render(project);
     </dl>
 
     <div class="actions" style="margin: 0 0 1rem;">
+      {d.app && <a class="btn btn-primary" href={d.app}>Open the live dashboard</a>}
       {d.repo
-        ? <a class="btn btn-primary" href={d.repo}>View the code</a>
+        ? <a class:list={['btn', { 'btn-primary': !d.app }]} href={d.repo}>View the code</a>
         : <span class="btn btn-primary" aria-disabled="true">Code coming soon</span>}
       {d.docs && <a class="btn" href={d.docs}>Read the docs</a>}
       {d.demo && <a class="btn" href={d.demo}>Watch the demo</a>}
