@@ -83,6 +83,16 @@ The known-answer match is partly by construction: the generator and the warehous
 
 These are properties of the simulation, not findings about a real business.
 
+The same figures are served by a Streamlit dashboard on the marts, with date and channel filters. Its tabs cover reconciliation by channel, weekly trends, campaigns and the attribution audit trail. A CI test renders the app and checks that its headline ratio equals the warehouse's.
+
+<figure class="bleed fig">
+  <video class="tour" autoplay muted loop playsinline preload="metadata" poster="../../images/dashboard-tour.jpg" aria-label="Screen recording of the Streamlit dashboard moving through its Reconciliation, Trend, Campaigns and Attribution audit tabs">
+    <source src="../../images/dashboard-tour.mp4" type="video/mp4" />
+  </video>
+  <script>if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelectorAll('video.tour').forEach(v => { v.removeAttribute('autoplay'); v.pause(); v.controls = true; });</script>
+  <figcaption><b>Figure 3.</b> The Streamlit dashboard: reconciliation, weekly trend, campaigns and attribution audit. Synthetic data.</figcaption>
+</figure>
+
 ## Recommendation
 
 Don't sum platform dashboards. Fund channels on one verified number per channel, and treat platform-reported ROAS as each vendor's view of itself. Because over-reporting differs by channel, it changes the ranking as well as the totals.
@@ -97,7 +107,7 @@ Don't sum platform dashboards. Fund channels on one verified number per channel,
 
 <figure class="bleed fig">
   <img src="../../images/warehouse-dag.png" alt="dbt lineage from 16 raw sources through staging, intermediate and mart models to two exposures" />
-  <figcaption><b>Figure 3.</b> Full dbt lineage from raw sources to marts and exposures.</figcaption>
+  <figcaption><b>Figure 4.</b> Full dbt lineage from raw sources to marts and exposures.</figcaption>
 </figure>
 
 <style>
@@ -105,6 +115,7 @@ Don't sum platform dashboards. Fund channels on one verified number per channel,
 .prose .fig { margin: 2rem 0 2.5rem; }
 .prose .fig figcaption { font-size: .9rem; }
 .prose .fig figcaption b { color: var(--ink); }
+.prose video.tour { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); }
 .prose table { font-size: .95rem; }
 .cmp { border-top: 2px solid var(--ink); border-bottom: 1px solid var(--line); padding: 1.25rem 0; display: grid; gap: 1.5rem; }
 .cmp-row { display: grid; grid-template-columns: 9rem minmax(0, 1fr) 5rem; gap: 1.25rem; align-items: center; }
