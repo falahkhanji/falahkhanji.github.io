@@ -1,21 +1,74 @@
 ---
 title: Marketing measurement warehouse
 order: 1
-question: How much of the revenue that Google and Meta claim did Stripe actually collect, by channel, campaign and day?
-summary: A dbt project that ties every order to one channel with one attribution rule and checks platform claims against Stripe revenue. It runs on Snowflake and DuckDB with the same results, and CI rebuilds it from scratch on every pull request.
+question: How much of the revenue Google and Meta claim did Stripe actually collect?
+summary: In a simulated retailer, Google and Meta claimed 1,760 sales and Stripe collected 1,138. This dbt warehouse finds the gap by channel, campaign and day.
 stack: [dbt, Snowflake, DuckDB, SQL, Python, MetricFlow, GitHub Actions]
 status: live
 repo: ''
 docs: ''
 demo: ''
-dataNote: All data is synthetic. Wadi & Weft is a fictional Dubai retailer, and a seeded Python generator in the repo writes every row in the shape of real exports (Google Ads, Meta and Apple Search Ads CSVs, Stripe objects, AppsFlyer reports and the GA4 BigQuery export). Every number on this page describes the simulation, not a real business. No employer data is used.
+dataNote: Synthetic. Wadi & Weft is a fictional Dubai retailer, and a seeded generator writes every row in the shape of real Google, Meta, Apple Search Ads, Stripe, AppsFlyer and GA4 exports. No employer data.
 ---
 
-## Approach
+<section class="hook bleed" aria-label="Key result">
+<div class="hook-big">
+<p class="hook-num">1.55&times;</p>
+<p class="hook-lab">sales claimed by the ad platforms for every sale Stripe actually collected</p>
+</div>
+<div class="hook-bars">
+<div class="hb-row"><p class="hb-name">Google Ads <b>1.45&times;</b></p>
+<div class="hb-bar hb-claim" style="--w:100%"><span>1,148 claimed</span></div>
+<div class="hb-bar hb-true" style="--w:69%"><span>792 verified</span></div></div>
+<div class="hb-row"><p class="hb-name">Meta <b>1.77&times;</b></p>
+<div class="hb-bar hb-claim" style="--w:53.3%"><span>612 claimed</span></div>
+<div class="hb-bar hb-true" style="--w:30.1%"><span>346 verified</span></div></div>
+</div>
+<div class="hook-roas">
+<p><span>Meta ROAS</span> <s>5.03</s> <b>2.70</b></p>
+<p><span>Google ROAS</span> <s>6.86</s> <b>4.65</b></p>
+</div>
+<p class="hook-note">Synthetic data from a fictional retailer. Platform-claimed vs Stripe-verified paid web orders.</p>
+</section>
 
-Wadi & Weft sells apparel and homeware on the web and in iOS and Android apps, to the UAE and Saudi Arabia. Its team reads return on ad spend off each platform's dashboard, and each platform counts any sale its ads touched, so the dashboards together report more ad-driven sales than the shop made.
+<style>
+.prose .bleed { width: min(calc(var(--max) - 3rem), calc(100vw - 3rem)); max-width: none; }
+.hook { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 1.5rem 3rem; align-items: center; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 2.25rem; margin: 0 0 2.5rem; }
+.hook p { margin: 0; }
+.hook-num { font: 800 clamp(4rem, 11vw, 7.5rem)/0.95 var(--font-display); color: var(--marginal); letter-spacing: -0.03em; animation: hk-in .8s ease both; }
+.hook-lab { font-size: 1.1rem; color: var(--ink); margin-top: .6rem !important; max-width: 20rem; }
+.hook-bars { display: grid; gap: 1.6rem; }
+.hb-name { font: 700 1.05rem var(--font-display); margin-bottom: .45rem !important; }
+.hb-name b { color: var(--marginal); margin-left: .4rem; }
+.hb-bar { width: var(--w); min-width: 9.5rem; height: 2.1rem; border-radius: 6px; margin-top: .35rem; display: flex; align-items: center; padding: 0 .75rem; transform-origin: left; animation: hk-grow 1.1s cubic-bezier(.2,.7,.2,1) both; }
+.hb-bar span { font: 600 .92rem var(--font-body); white-space: nowrap; }
+.hb-claim { background: var(--marginal-soft); border: 1.5px dashed var(--marginal); }
+.hb-true { background: var(--curve); animation-delay: .5s; }
+.hb-true span { color: var(--surface); }
+.hb-row:nth-child(2) .hb-claim { animation-delay: .3s; } .hb-row:nth-child(2) .hb-true { animation-delay: .8s; }
+.hook-roas { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: .75rem 2.5rem; border-top: 1px solid var(--line); padding-top: 1.25rem; }
+.hook-roas p { font: 700 1.5rem var(--font-display); }
+.hook-roas span { font: 600 .9rem var(--font-body); color: var(--muted); margin-right: .4rem; }
+.hook-roas s { color: var(--muted); font-weight: 500; margin-right: .3rem; }
+.hook-roas b { color: var(--curve); }
+.hook-note { grid-column: 1 / -1; font-size: .85rem; color: var(--muted); }
+.proof { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; margin: 1.5rem 0; }
+.proof div { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 1.25rem; }
+.proof b { display: block; font: 800 2.2rem/1 var(--font-display); color: var(--curve); margin-bottom: .4rem; }
+.proof span { font-size: .95rem; color: var(--muted); }
+.steps { list-style: none; padding: 0 !important; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+.steps li { border-top: 3px solid var(--curve); padding-top: .75rem; font-size: 1.02rem; }
+.steps strong { display: block; font: 700 1.2rem var(--font-display); }
+.cmo { font: 600 clamp(1.3rem, 2.6vw, 1.7rem)/1.35 var(--font-display); border-left: 4px solid var(--marginal); padding-left: 1.25rem; margin: 1rem 0 0; }
+@keyframes hk-grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes hk-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@media (max-width: 48rem) { .hook { grid-template-columns: 1fr; padding: 1.5rem; } .proof { grid-template-columns: repeat(2, minmax(0, 1fr)); } .steps { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .hb-bar, .hook-num { animation: none; } }
+</style>
 
-<figure class="wf">
+## What I built
+
+<figure class="wf bleed">
 <svg viewBox="0 0 1200 392" role="img" aria-labelledby="wf-title wf-desc">
 <title id="wf-title">What the warehouse does, from source files to metrics</title>
 <desc id="wf-desc">Seven synthetic source files (storefront orders, Stripe payments, Google Ads, Meta Ads and Apple Search Ads exports, AppsFlyer installs and the GA4 export) are loaded into DuckDB locally or Snowflake. dbt builds 16 staging models, then intermediate models for attribution, sessions, FX and net revenue, then 10 marts with enforced contracts including the channel reconciliation. A semantic layer defines 13 metrics, and two planned exposures, a dashboard and an AI agent, read the marts. GitHub Actions rebuilds and tests everything on every pull request and push to main. The generator's answer key feeds tests only.</desc>
@@ -52,7 +105,8 @@ Wadi & Weft sells apparel and homeware on the web and in iOS and Android apps, t
 </svg>
 <figcaption>All source data is synthetic. The same models build on DuckDB and Snowflake with matching results.</figcaption>
 <style>
-.wf svg { width: 100%; height: auto; overflow: visible; }
+.wf svg { width: 100%; height: auto; overflow: visible; min-width: 820px; }
+.wf { overflow-x: auto; }
 .wf .wf-src rect { fill: var(--surface); stroke: var(--muted); stroke-width: 1.2; stroke-dasharray: 4 4; }
 .wf .wf-src text { fill: var(--ink); font: 600 13.5px var(--font-body); }
 .wf .wf-truth rect { stroke: var(--marginal); }
@@ -79,43 +133,33 @@ Wadi & Weft sells apparel and homeware on the web and in iOS and Android apps, t
 </style>
 </figure>
 
-1. **Stage** 16 sources once each in dbt: renamed, typed, converted to UTC, with ad spend in Fivetran `ad_reporting` column names so native connectors could replace the CSVs later.
-2. **Attribute** every order with one rule: the last non-direct visit within 30 days from GA4 sessions, with checkout click ids and UTMs as the fallback. A `match_method` column records which evidence was used.
-3. **Reconcile** platform-claimed conversions against Stripe-verified orders and net revenue in `fct_channel_reconciliation`, one row per day and channel. Ten marts carry enforced contracts, and a MetricFlow layer defines 13 metrics including verified ROAS, platform ROAS, CAC and the over-reporting ratio.
 
-<figure>
-  <img src="../../images/warehouse-dag.png" alt="dbt lineage from 16 raw sources through staging, intermediate and mart models to two planned exposures" />
-  <figcaption>Model lineage from raw sources to marts and the two downstream exposures.</figcaption>
+<ol class="steps bleed">
+<li><strong>Stage</strong>16 raw sources cleaned once: typed, deduplicated, in UTC.</li>
+<li><strong>Attribute</strong>Every order gets one channel: last non-direct visit within 30 days.</li>
+<li><strong>Reconcile</strong>Platform claims vs Stripe revenue, by day, channel and campaign.</li>
+</ol>
+
+## Proof it holds up
+
+<div class="proof bleed">
+<div><b>220</b><span>dbt tests and checks passing</span></div>
+<div><b>2</b><span>warehouses, same answer (DuckDB and Snowflake)</span></div>
+<div><b>13</b><span>governed metrics in MetricFlow</span></div>
+<div><b>10</b><span>marts with enforced contracts, rebuilt in CI on every pull request</span></div>
+</div>
+
+<figure class="bleed">
+  <img src="../../images/warehouse-dag.png" alt="dbt lineage from 16 raw sources through staging, intermediate and mart models to two exposures" />
+  <figcaption>The full dbt lineage, raw sources to marts.</figcaption>
 </figure>
-
-### How it is tested
-
-| What | Count |
-|---|---|
-| dbt checks passing on DuckDB / Snowflake | 220 / 218 (the 2 answer-key tests run on DuckDB only) |
-| Data tests, including 3 custom and 2 against the answer key | 182 |
-| Unit tests (attribution precedence and FX on the Dubai business date) | 2, covering 14 cases |
-| Checks on the generated files before dbt runs | 23 |
-
-CI on GitHub Actions generates the data, loads it into DuckDB, lints the SQL, runs `dbt build`, validates the metrics and runs ten business queries on every pull request and push to main. The same build on Snowflake gave identical row counts in all ten marts and cost under half a credit.
-
-## Key result
-
-| Channel | Purchases the platform claims | Verified web orders | Claimed ÷ verified | Platform ROAS | Verified ROAS |
-|---|---:|---:|---:|---:|---:|
-| Google Ads | 1,148 | 792 | 1.45 | 6.86 | 4.65 |
-| Meta | 612 | 346 | 1.77 | 5.03 | 2.70 |
-| Both | 1,760 | 1,138 | 1.547 | | |
-
-In the simulation, the two platforms claim 1.547 times the paid web orders they drove, and Meta's ROAS falls by almost half once Stripe revenue replaces its own count. These are properties of the simulation. The 1.547 matches what the generator built in partly by construction, because both use the same attribution rule; the match shows the pipeline recovers a known rule from messy inputs.
 
 ## What I'd tell a CMO
 
-Don't add up the platform dashboards. Here they overstate paid web orders by about half, and the overstatement isn't the same for every channel, so it changes which channel looks best. Budget off one verified number per channel, and treat the platform figures as each vendor's opinion of itself.
+<p class="cmo">Stop adding up platform dashboards. Here they overstate sales by half, and unevenly: Meta looks almost twice as good as it is. Budget off one verified number per channel.</p>
 
-## Limitations and next steps
+## Limits
 
-- All data is simulated, so the numbers show what the warehouse can measure, not what any real retailer would find.
-- Last non-direct touch is one rule among several. Whether it gives each channel fair credit needs an incrementality test; the attribution comparison and calibrated MMM projects pick that up.
-- 323 iOS app orders came from paid installs that AppsFlyer recorded as organic. The warehouse reports what the attribution tool sees and doesn't model that loss.
-- Next: BigQuery versions of the cross-database macros, Fivetran connectors in place of the CSV loads, and published dbt docs.
+- The data is synthetic, and the warehouse uses the same attribution rule the generator used, so 1.55&times; shows the pipeline recovers a known answer. It isn't a market finding.
+- Last-touch is one rule. The attribution comparison and calibrated MMM projects test whether it credits channels fairly.
+- 323 iOS orders from paid installs show as organic in AppsFlyer. The warehouse reports that as seen and doesn't model the loss.
