@@ -101,7 +101,7 @@ Don't sum platform dashboards. Fund channels on one verified number per channel,
 ## Limitations
 
 - All data is synthetic.
-- Last non-direct touch is one rule among several. Whether it credits channels fairly needs incrementality testing, which the attribution comparison and calibrated MMM projects address.
+- Last non-direct touch is one rule among several. The [attribution comparison](../attribution-comparison) shows how much the answer changes under seven others. Whether any rule credits channels fairly needs incrementality testing.
 - 323 iOS app orders came from paid installs that AppsFlyer recorded as organic. The warehouse reports what the attribution tool sees and doesn't model that loss.
 
 ## Appendix: model lineage
